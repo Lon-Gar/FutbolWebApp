@@ -1,0 +1,8 @@
+DfConnId.ini
+*.exe
+*.prp
+*.dep
+*.prn
+*.loc
+*.lock
+Debug/
