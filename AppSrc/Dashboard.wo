@@ -14,6 +14,7 @@ Use cWebColumn.pkg
 Use SelectLiga.wo
 Use SelectEquipo.wo
 Use SelectEntrenador.wo
+Use SelectPosicion.wo
 
 Object oDashboard is a cWebView
 
@@ -89,6 +90,20 @@ Object oDashboard is a cWebView
                 Set psHtml to '<div class="WebCon_Sizer" data-ServerOnClick="openview"><div Class="Tile_Title">Entrenadores</div><div class="Tile_Subtitle">Ver todos los entrenadores</div></div>'
 
                 WebRegisterPath ntNavigateForwardCustom oSelectEntrenador
+
+                Procedure OnClick String sId String sParam
+                    Send NavigatePath
+                End_Procedure
+
+            End_Object
+
+            Object oTilePosiciones is a cWebHtmlBox
+                Set pbServerOnClick to True
+                Set piColumnSpan to 6
+                Set psCSSClass to "Tile Light"
+                Set psHtml to '<div class="WebCon_Sizer" data-ServerOnClick="openview"><div Class="Tile_Title">Posiciones</div><div class="Tile_Subtitle">Ver todas las posiciones</div></div>'
+
+                WebRegisterPath ntNavigateForwardCustom oSelectPosicion
 
                 Procedure OnClick String sId String sParam
                     Send NavigatePath
