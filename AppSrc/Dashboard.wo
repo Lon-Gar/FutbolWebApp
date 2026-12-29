@@ -15,6 +15,7 @@ Use SelectLiga.wo
 Use SelectEquipo.wo
 Use SelectEntrenador.wo
 Use SelectPosicion.wo
+Use SelectJugador.wo
 
 Object oDashboard is a cWebView
 
@@ -104,6 +105,21 @@ Object oDashboard is a cWebView
                 Set psHtml to '<div class="WebCon_Sizer" data-ServerOnClick="openview"><div Class="Tile_Title">Posiciones</div><div class="Tile_Subtitle">Ver todas las posiciones</div></div>'
 
                 WebRegisterPath ntNavigateForwardCustom oSelectPosicion
+
+                Procedure OnClick String sId String sParam
+                    Send NavigatePath
+                End_Procedure
+
+            End_Object
+
+            Object oTileJugadores is a cWebHtmlBox
+                Set pbServerOnClick to True
+                Set piColumnSpan to 6
+                Set piColumnIndex to 6
+                Set psCSSClass to "Tile LightAlternate"
+                Set psHtml to '<div class="WebCon_Sizer" data-ServerOnClick="openview"><div Class="Tile_Title">Jugadores</div><div class="Tile_Subtitle">Ver todos los jugadores</div></div>'
+
+                WebRegisterPath ntNavigateForwardCustom oSelectJugador
 
                 Procedure OnClick String sId String sParam
                     Send NavigatePath
